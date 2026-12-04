@@ -5,7 +5,9 @@ export function openLocalSocket(path: string, onMessage: (type: string, data: an
     let timer: ReturnType<typeof setTimeout>;
     let closed = false;
     const connect = () => {
-        socket = new WebSocket(`ws://${location.host}${path}`);
+        // 页面走 https 时必须用 wss，否则浏览器按混合内容策略直接拒绝（代理/穿透后常见）。
+        const scheme = location.protocol === "https:" ? "wss" : "ws";
+        socket = new WebSocket(`${scheme}://${location.host}${path}`);
         socket.onmessage = (event) => {
             const message = JSON.parse(event.data) as { type: string; data: unknown };
             onMessage(message.type, message.data);
