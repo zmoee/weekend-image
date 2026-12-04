@@ -208,7 +208,7 @@ export function AppSidebar({ items }: Pick<PluginLayoutProps, "items">) {
             <Dialog.Overlay className="fixed inset-0 z-[1100] bg-black/45" />
             <Dialog.Content className="fixed left-1/2 top-1/2 z-[1100] w-[min(420px,calc(100vw-32px))] -translate-x-1/2 -translate-y-1/2 rounded-xl border bg-popover p-5 text-popover-foreground shadow-xl outline-none">
                 <Dialog.Title className="text-base font-semibold">删除对话？</Dialog.Title>
-                <Dialog.Description className="mt-2 text-sm text-muted-foreground">{`“${deleteTarget?.title || "新对话"}”及其中的全部记录将被永久删除，此操作无法撤销。`}</Dialog.Description>
+                <Dialog.Description className="mt-2 break-words text-sm text-muted-foreground [overflow-wrap:anywhere]">{`“${deleteTarget?.title || "新对话"}”及其中的全部记录将被永久删除，此操作无法撤销。`}</Dialog.Description>
                 <footer className="mt-5 flex justify-end gap-2">
                     <Button type="button" variant="outline" disabled={busy} onClick={() => setDeleteTarget(null)}>取消</Button>
                     <Button type="button" variant="destructive" disabled={busy} onClick={() => void confirmRemove()}>{busy ? "删除中…" : "确认删除"}</Button>
@@ -236,7 +236,7 @@ export function AppSidebar({ items }: Pick<PluginLayoutProps, "items">) {
             <Dialog.Overlay className="fixed inset-0 z-[1100] bg-black/45" />
             <Dialog.Content className="fixed left-1/2 top-1/2 z-[1100] w-[min(420px,calc(100vw-32px))] -translate-x-1/2 -translate-y-1/2 rounded-xl border bg-popover p-5 text-popover-foreground shadow-xl outline-none">
                 <Dialog.Title className="text-base font-semibold">删除画布？</Dialog.Title>
-                <Dialog.Description className="mt-2 text-sm text-muted-foreground">{`“${deleteProject?.title || "未命名画布"}”及其中的全部内容将被永久删除，此操作无法撤销。`}</Dialog.Description>
+                <Dialog.Description className="mt-2 break-words text-sm text-muted-foreground [overflow-wrap:anywhere]">{`“${deleteProject?.title || "未命名画布"}”及其中的全部内容将被永久删除，此操作无法撤销。`}</Dialog.Description>
                 <footer className="mt-5 flex justify-end gap-2">
                     <Button type="button" variant="outline" disabled={busy} onClick={() => setDeleteProject(null)}>取消</Button>
                     <Button type="button" variant="destructive" disabled={busy} onClick={() => void confirmRemoveProject()}>{busy ? "删除中…" : "确认删除"}</Button>

@@ -59,8 +59,8 @@ export function PromptSelectDialog({ open, onOpenChange, onSelect }: { open: boo
                         <X aria-hidden className="size-5" />
                     </Dialog.Close>
                     <Dialog.Title className="mb-2 text-base font-semibold leading-6">提示词库</Dialog.Title>
-                    <div className="grid h-[62dvh] min-h-0 gap-5 sm:grid-cols-[200px_minmax(0,1fr)]" onWheelCapture={(event) => event.stopPropagation()}>
-                        <aside ref={filterPane} onScroll={(event) => { scroll.current.filters = event.currentTarget.scrollTop; }} className="thin-scrollbar min-h-0 overflow-y-auto border-r border-stone-200 pr-4 dark:border-stone-800">
+                    <div className="grid h-[62dvh] min-h-0 grid-rows-[minmax(0,28dvh)_minmax(0,1fr)] gap-5 sm:grid-cols-[200px_minmax(0,1fr)] sm:grid-rows-1" onWheelCapture={(event) => event.stopPropagation()}>
+                        <aside ref={filterPane} onScroll={(event) => { scroll.current.filters = event.currentTarget.scrollTop; }} className="thin-scrollbar min-h-0 overflow-y-auto border-b border-stone-200 pb-3 sm:border-r sm:border-b-0 sm:pr-4 sm:pb-0 dark:border-stone-800">
                             <PromptFilters className="space-y-5" categories={promptCategories} tags={promptTags} selectedCategory={selectedCategory} selectedTags={selectedTags}
                                 onCategoryChange={setSelectedCategory} onTagsChange={setSelectedTags} />
                         </aside>

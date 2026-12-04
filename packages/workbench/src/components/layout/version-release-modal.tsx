@@ -52,7 +52,7 @@ export function VersionReleaseModal({ className, style }: VersionReleaseModalPro
                         <X aria-hidden className="size-5" />
                     </Dialog.Close>
                     <Dialog.Title className="mb-2 shrink-0 text-base font-semibold leading-6">版本更新</Dialog.Title>
-                    <div className="mb-5 grid grid-cols-2 gap-3">
+                    <div className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                         <div className="rounded-lg border border-stone-200 p-3 dark:border-stone-800">
                             <div className="text-xs text-stone-500 dark:text-stone-400">当前版本</div>
                             <div className="mt-1 text-base font-semibold text-stone-950 dark:text-stone-100">{APP_VERSION}</div>

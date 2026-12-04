@@ -830,7 +830,7 @@ function AssetDetailDialog({ asset, onClose, onCopy, onDownload }: { asset: Asse
                     </Dialog.Close>
                     {asset ? (
                         <div className="flex h-[min(520px,68vh)] flex-col gap-3">
-                            <Dialog.Title className="shrink-0 pr-8 text-base font-semibold">{asset.title}</Dialog.Title>
+                            <Dialog.Title className="shrink-0 break-words pr-8 text-base font-semibold">{asset.title}</Dialog.Title>
                             <div
                                 className={`flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-lg border border-stone-200 dark:border-stone-800 ${asset.kind === "text" ? "bg-background" : "bg-stone-950"}`}
                             >

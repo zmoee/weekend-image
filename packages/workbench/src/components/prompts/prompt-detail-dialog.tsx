@@ -53,7 +53,7 @@ export function PromptDetailDialog({ prompt: selected, onClose, onCopy, onSaveAs
                             {prompt.coverUrl
                                 ? <img src={prompt.coverUrl} alt={prompt.title} className="h-48 w-full rounded-lg object-cover sm:h-56" />
                                 : <div className="grid h-48 w-full place-items-center rounded-lg bg-stone-100 text-stone-400 dark:bg-stone-900 dark:text-stone-600 sm:h-56"><FileText className="size-9" /></div>}
-                            {prompt.referenceImageUrls.length > 1 && <div className="grid grid-cols-6 gap-2">
+                            {prompt.referenceImageUrls.length > 1 && <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
                                 {prompt.referenceImageUrls.filter((url) => url !== prompt.coverUrl).slice(0, 6).map((url) => (
                                     <img key={url} src={url} alt="" className="aspect-square w-full rounded-md object-cover" loading="lazy" />
                                 ))}
@@ -65,8 +65,8 @@ export function PromptDetailDialog({ prompt: selected, onClose, onCopy, onSaveAs
                                 {prompt.tags.map((tag) => <span key={tag} className="prompt-detail-tag">{tag}</span>)}
                             </div>
                             {prompt.description && <p className="mt-4 text-sm leading-6 text-stone-500 dark:text-stone-400">{prompt.description}</p>}
-                            {prompt.preview && <pre className="mt-4 whitespace-pre-wrap rounded-lg bg-stone-100 p-3 text-xs leading-5 text-stone-600 dark:bg-stone-900 dark:text-stone-300">{prompt.preview}</pre>}
-                            <p className="mt-4 whitespace-pre-wrap text-sm leading-7 text-stone-800 dark:text-stone-300">{prompt.prompt}</p>
+                            {prompt.preview && <pre className="mt-4 whitespace-pre-wrap rounded-lg bg-stone-100 p-3 text-xs leading-5 text-stone-600 [overflow-wrap:anywhere] dark:bg-stone-900 dark:text-stone-300">{prompt.preview}</pre>}
+                            <p className="mt-4 whitespace-pre-wrap break-words text-sm leading-7 text-stone-800 [overflow-wrap:anywhere] dark:text-stone-300">{prompt.prompt}</p>
                             {(prompt.createdAt || prompt.updatedAt) && <div className="mt-4 text-xs text-stone-500 dark:text-stone-400">
                                 {prompt.createdAt && `创建：${formatPromptDate(prompt.createdAt)}`}
                                 {prompt.createdAt && prompt.updatedAt && " · "}

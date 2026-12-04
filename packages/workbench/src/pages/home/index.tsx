@@ -234,7 +234,7 @@ export default function HomePage() {
                         </div>
                     </div>
                     {promptsQuery.isLoading ? (
-                        <div className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
+                        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                             {Array.from({ length: 8 }, (_, item) => (
                                 <div key={item} className="aspect-square animate-pulse rounded-xl bg-foreground/[0.05]" />
                             ))}

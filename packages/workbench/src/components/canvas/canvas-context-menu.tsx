@@ -16,9 +16,9 @@ export function CanvasNodeContextMenu({ menu, onClose }: { menu: ContextMenuStat
 
     return (
         <div
-            className="fixed z-[80] min-w-44 overflow-hidden rounded-xl border p-1 shadow-2xl"
+            className="fixed z-[80] min-w-44 max-w-[calc(100vw-16px)] overflow-hidden rounded-xl border p-1 shadow-2xl"
             data-canvas-no-zoom
-            style={{ left: menu.x, top: menu.y, background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.node.text }}
+            style={{ left: Math.max(8, Math.min(menu.x, window.innerWidth - 192)), top: Math.max(8, Math.min(menu.y, window.innerHeight - 280)), background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.node.text }}
             onPointerDown={(event) => event.stopPropagation()}
         >
             <CanvasMenuContent

@@ -44,7 +44,7 @@ export function CreateEntry({ log, actions, hidePrompt = false }: { log: CreateL
                             ))}
                         </div>
                     ) : null}
-                    <p className="whitespace-pre-wrap px-1 text-right text-[15px] leading-7 text-foreground/90">{log.prompt}</p>
+                    <p className="whitespace-pre-wrap break-words px-1 text-right text-[15px] leading-7 text-foreground/90 [overflow-wrap:anywhere]">{log.prompt}</p>
                 </div>
             </div>}
             <div className={cn("mb-3 flex min-w-0 items-center gap-2 overflow-hidden", hidePrompt ? "justify-start" : "justify-end")}>

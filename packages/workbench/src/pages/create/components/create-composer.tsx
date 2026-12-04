@@ -112,7 +112,7 @@ export function CreateComposer({ type, onTypeChange, prompt, onPromptChange, ref
                     onChange={onPromptChange}
                     onSubmit={onGenerate}
                 />
-                <div className="mt-1.5 flex items-center gap-1.5 sm:flex-wrap sm:gap-2">
+                <div className="mt-1.5 flex flex-wrap items-center gap-1.5 sm:gap-2">
                     <Select value={type} onValueChange={(value) => onTypeChange(value as CreateMode)}>
                         <SelectTrigger size="sm" aria-label="创作类型" className="shrink-0 rounded-full sm:hidden"><SelectValue /></SelectTrigger>
                         <SelectContent>{createTypes.map(([value, , short]) => <SelectItem key={value} value={value}>{short}</SelectItem>)}</SelectContent>
@@ -140,7 +140,7 @@ export function CreateComposer({ type, onTypeChange, prompt, onPromptChange, ref
                         value={selectedModel}
                         capability={type === "agent" ? "text" : type}
                         onChange={(model) => updateConfig(modelKey, model)}
-                        className="min-w-0 flex-1 sm:max-w-[220px] sm:min-w-[9rem] sm:flex-none"
+                        className="w-full min-w-0 flex-1 basis-40 sm:w-auto sm:max-w-[220px] sm:min-w-[9rem] sm:flex-none"
                         onMissingConfig={() => openConfigDialog(false)}
                     />
                     {type === "agent" ? <CreateAgentSettings /> : <Popover>

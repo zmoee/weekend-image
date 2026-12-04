@@ -124,11 +124,11 @@ function CanvasProjectTitle({ ctx, canvasScope }: CanvasActionProps) {
                 if (event.key === "Enter") void finishEditing();
                 if (event.key === "Escape") { edit.current = null; setEditing(false); }
             }}
-            className="min-w-0 max-w-[280px] bg-transparent p-0 text-left text-lg font-semibold tracking-normal outline-none"
+            className="min-w-0 max-w-[min(280px,45vw)] bg-transparent p-0 text-left text-lg font-semibold tracking-normal outline-none"
             style={{ color: theme.node.text }}
         /> : <button
             type="button"
-            className="max-w-[280px] truncate border-b border-dashed border-transparent text-left text-lg font-semibold tracking-normal transition hover:border-current"
+            className="max-w-[min(280px,45vw)] truncate border-b border-dashed border-transparent text-left text-lg font-semibold tracking-normal transition hover:border-current"
             onDoubleClick={() => {
                 if (ctx.signal.aborted) return;
                 edit.current = { title: project.title, pending: false };

@@ -72,7 +72,7 @@ function TextSettingsPortal({ buttonRect, panelRef, placement, theme, config, co
 }) {
 
     const [draftCount, setDraftCount] = useState<string | null>(null);
-    const width = 356;
+    const width = Math.min(356, window.innerWidth - 24);
     const gap = 8;
     const margin = 12;
     const alignRight = placement?.endsWith("Right");

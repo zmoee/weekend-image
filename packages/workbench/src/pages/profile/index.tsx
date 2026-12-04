@@ -343,7 +343,7 @@ export default function ProfilePage() {
                         ) : null}
                     </section>
 
-                    <div role="tablist" aria-label="个人中心" className="mt-6 flex items-center gap-8 border-b border-stone-200 dark:border-stone-800">
+                    <div role="tablist" aria-label="个人中心" className="hide-scrollbar mt-6 flex items-center gap-8 overflow-x-auto border-b border-stone-200 dark:border-stone-800">
                         {(
                             [
                                 ["ledger", "积分明细", List],
@@ -354,8 +354,8 @@ export default function ProfilePage() {
                         ).map(([id, label, Icon]) => (
                             <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)}
                                 className={tab === id
-                                    ? "-mb-px flex items-center gap-2 border-b-2 border-stone-900 pb-3 pt-2 text-sm font-medium text-stone-900 dark:border-stone-100 dark:text-stone-100"
-                                    : "-mb-px flex items-center gap-2 border-b-2 border-transparent pb-3 pt-2 text-sm text-stone-500 transition hover:text-stone-800 dark:text-stone-400 dark:hover:text-stone-200"}>
+                                    ? "-mb-px flex shrink-0 whitespace-nowrap items-center gap-2 border-b-2 border-stone-900 pb-3 pt-2 text-sm font-medium text-stone-900 dark:border-stone-100 dark:text-stone-100"
+                                    : "-mb-px flex shrink-0 whitespace-nowrap items-center gap-2 border-b-2 border-transparent pb-3 pt-2 text-sm text-stone-500 transition hover:text-stone-800 dark:text-stone-400 dark:hover:text-stone-200"}>
                                 <Icon className="size-4" />
                                 {label}
                             </button>
@@ -367,19 +367,19 @@ export default function ProfilePage() {
                     {loading ? <div className="mt-10 flex items-center justify-center gap-2 text-sm text-stone-500 dark:text-stone-400"><LoaderCircle className="size-4 animate-spin" />加载中…</div> : null}
 
                     {!loading && tab === "ledger" ? (
-                        <section className="mt-5 flex h-[520px] flex-col overflow-hidden rounded-xl border border-stone-200 dark:border-stone-800">
-                            <div className="hidden shrink-0 grid-cols-[180px_120px_1fr_110px_100px] gap-3 border-b border-stone-200 px-5 py-2.5 text-xs text-stone-500 sm:grid dark:border-stone-800 dark:text-stone-400">
+                        <section className="mt-5 flex h-[min(520px,70dvh)] flex-col overflow-hidden rounded-xl border border-stone-200 dark:border-stone-800">
+                            <div className="hidden shrink-0 grid-cols-[180px_120px_1fr_110px_100px] gap-3 border-b border-stone-200 px-5 py-2.5 text-xs text-stone-500 lg:grid dark:border-stone-800 dark:text-stone-400">
                                 <span>时间</span><span>类型</span><span>说明</span><span className="text-right">积分</span><span className="text-right">余额</span>
                             </div>
                             <div className="min-h-0 flex-1 overflow-y-auto">
                                 {ledgerRows.length ? (
                                     ledgerRows.map((entry) => (
-                                        <div key={entry.id} className="grid grid-cols-2 items-center gap-2 border-b border-stone-100 px-5 py-3 text-sm last:border-b-0 sm:grid-cols-[180px_120px_1fr_110px_100px] dark:border-stone-800/60">
+                                        <div key={entry.id} className="grid grid-cols-2 items-center gap-2 border-b border-stone-100 px-5 py-3 text-sm last:border-b-0 lg:grid-cols-[180px_120px_1fr_110px_100px] dark:border-stone-800/60">
                                             <span className="text-xs text-stone-500 dark:text-stone-400">{formatTime(entry.createdAt)}</span>
                                             <span className="text-stone-700 dark:text-stone-300">{ledgerTypeText[entry.type] ?? entry.type}</span>
-                                            <span className="col-span-2 min-w-0 truncate text-stone-600 sm:col-span-1 dark:text-stone-400">{entry.memo || entry.ref || "-"}</span>
+                                            <span className="col-span-2 min-w-0 truncate text-stone-600 lg:col-span-1 dark:text-stone-400">{entry.memo || entry.ref || "-"}</span>
                                             <span className={entry.delta > 0 ? "text-right font-semibold text-emerald-600 dark:text-emerald-400" : "text-right font-semibold text-red-600 dark:text-red-400"}>{entry.delta > 0 ? `+${entry.delta}` : entry.delta}</span>
-                                            <span className="hidden text-right text-xs font-semibold tabular-nums text-stone-600 sm:block dark:text-stone-300">{entry.balanceAfter ?? "-"}</span>
+                                            <span className="hidden text-right text-xs font-semibold tabular-nums text-stone-600 lg:block dark:text-stone-300">{entry.balanceAfter ?? "-"}</span>
                                         </div>
                                     ))
                                 ) : (
@@ -419,21 +419,21 @@ export default function ProfilePage() {
 
                             <section>
                                 <h2 className="flex items-center gap-2 text-sm font-semibold"><List className="size-4" />充值记录</h2>
-                                <div className="mt-3 flex h-[420px] flex-col overflow-hidden rounded-xl border border-stone-200 dark:border-stone-800">
-                                    <div className="hidden shrink-0 grid-cols-[170px_70px_1fr_90px_70px_70px_70px] gap-3 border-b border-stone-200 px-5 py-2.5 text-xs text-stone-500 sm:grid dark:border-stone-800 dark:text-stone-400">
+                                <div className="mt-3 flex h-[min(420px,60dvh)] flex-col overflow-hidden rounded-xl border border-stone-200 dark:border-stone-800">
+                                    <div className="hidden shrink-0 grid-cols-[170px_70px_1fr_90px_70px_70px_70px] gap-3 border-b border-stone-200 px-5 py-2.5 text-xs text-stone-500 lg:grid dark:border-stone-800 dark:text-stone-400">
                                         <span>时间</span><span>类型</span><span>订单号</span><span>金额</span><span className="text-right">积分</span><span>状态</span><span>操作</span>
                                     </div>
                                     <div className="min-h-0 flex-1 overflow-y-auto">
                                         {orderRows.length ? (
                                             orderRows.map((order) => (
-                                                <div key={order.id} className="grid grid-cols-2 items-center gap-2 border-b border-stone-100 px-5 py-3 text-sm last:border-b-0 sm:grid-cols-[170px_70px_1fr_90px_70px_70px_70px] dark:border-stone-800/60">
+                                                <div key={order.id} className="grid grid-cols-2 items-center gap-2 border-b border-stone-100 px-5 py-3 text-sm last:border-b-0 lg:grid-cols-[170px_70px_1fr_90px_70px_70px_70px] dark:border-stone-800/60">
                                                     <span className="text-xs text-stone-500 dark:text-stone-400">{formatTime(order.createdAt)}</span>
                                                     <span className="text-xs">{order.kind === "plan" ? <span className="rounded bg-violet-500/10 px-1.5 py-0.5 text-violet-600 dark:text-violet-400">套餐</span> : <span className="text-stone-500 dark:text-stone-400">积分</span>}</span>
                                                     <span className="min-w-0 truncate font-mono text-xs text-stone-500 dark:text-stone-400">{order.outTradeNo}</span>
                                                     <span className="text-right sm:text-left">¥{(order.amountFen / 100).toFixed(2)}</span>
-                                                    <span className="hidden text-right sm:block">{order.kind === "plan" ? "—" : order.credits}</span>
+                                                    <span className="hidden text-right lg:block">{order.kind === "plan" ? "—" : order.credits}</span>
                                                     <span className={order.status === "paid" ? "text-emerald-600 dark:text-emerald-400" : "text-stone-500 dark:text-stone-400"}>{statusText[order.status] ?? order.status}</span>
-                                                    <span className="hidden sm:block">
+                                                    <span className="hidden lg:block">
                                                         {order.status === "pending" ? (
                                                             <Button type="button" variant="ghost" size="xs" className="gap-1" disabled={Boolean(syncing)} onClick={() => void sync(order.outTradeNo)}>
                                                                 {syncing === order.outTradeNo ? <LoaderCircle className="size-3 animate-spin" /> : <RefreshCw className="size-3" />}刷新
@@ -512,7 +512,8 @@ export default function ProfilePage() {
                                 })}
                             </div>
 
-                            <section className="overflow-hidden rounded-2xl border border-stone-200 dark:border-stone-800">
+                            <section className="overflow-x-auto rounded-2xl border border-stone-200 dark:border-stone-800">
+                                <div className="min-w-[560px]">
                                 <div className="grid grid-cols-4 border-b border-stone-200 dark:border-stone-800">
                                     <div className="flex items-center gap-2 px-4 py-3 text-sm font-semibold"><Crown className="size-4" />套餐对比</div>
                                     {plans.map((plan, index) => (
@@ -527,6 +528,7 @@ export default function ProfilePage() {
                                         ))}
                                     </div>
                                 ))}
+                                </div>
                             </section>
                         </div>
                     ) : null}
@@ -617,7 +619,7 @@ export default function ProfilePage() {
                         <Dialog.Title className="text-base font-semibold">有未支付的订单</Dialog.Title>
                         {pendingOrder ? (
                             <div className="mt-3 space-y-1 text-sm text-muted-foreground">
-                                <p>订单号：<span className="font-mono text-xs text-foreground">{pendingOrder.order.outTradeNo}</span></p>
+                                <p>订单号：<span className="break-all font-mono text-xs text-foreground">{pendingOrder.order.outTradeNo}</span></p>
                                 <p>金额：<span className="text-foreground">¥{(pendingOrder.order.amountFen / 100).toFixed(2)}</span>{pendingOrder.target.kind === "plan" ? `（${pendingOrder.target.plan.name}）` : `（${pendingOrder.order.credits} 积分）`}</p>
                                 <p>剩余有效时间：<span className={remainMs > 0 ? "text-foreground" : "text-destructive"}>{remainMs > 0 ? formatRemain(remainMs) : "已过期"}</span></p>
                             </div>
