@@ -9,10 +9,13 @@ import { workspaceConfigWrites } from "@workbench/stores/use-workspace-config-st
 import { useCanvasStore } from "@workbench/stores/canvas/use-canvas-store";
 import { useCanvasProjectActions } from "@workbench/hooks/use-canvas-project-actions";
 import { useThemeStore } from "@workbench/stores/use-theme-store";
+import { useAuthStore } from "@workbench/stores/use-auth-store";
 import "./storage-notice.css";
 
 export function StorageNotice({ children }: { children: (open: boolean) => ReactNode }) {
     const customColors = useThemeStore((state) => Boolean(state.appearance && !state.appearance.useDefaultColors));
+    const authReady = useAuthStore((state) => state.ready);
+    const user = useAuthStore((state) => state.user);
     const [ownsFocus, setOwnsFocus] = useState(false);
     const returnFocus = useRef<HTMLElement | null>(null);
     const match = useMatch("/canvas/:id");
@@ -47,7 +50,9 @@ export function StorageNotice({ children }: { children: (open: boolean) => React
     const deletionIssue = deletion === "error";
     const projectIssue = !deletion && status === "error";
     const noticeKey = deletion ? deletionIssue ? `${projectId}:delete:error` : "" : projectIssue ? `${projectId}:${status}` : loadError || error?.code || "";
-    const open = Boolean(noticeKey) && dismissedNotice !== noticeKey;
+    // 未登录访客没有写权限，服务端会主动断开存储事件通道；这不是故障，不打扰用户。
+    const unauthenticatedStorageIssue = Boolean(noticeKey) && !deletionIssue && !projectIssue && !(authReady && user);
+    const open = Boolean(noticeKey) && dismissedNotice !== noticeKey && !unauthenticatedStorageIssue;
     const { scope, copyProject, deleteProjects, creating } = useCanvasProjectActions(`storage-notice:${projectId ?? ""}:${noticeKey}:${open}`);
     useEffect(() => setDismissedNotice(""), [noticeKey]);
     const title = deletionIssue ? "画布尚未删除完成" : projectIssue ? "画布尚未保存" : "暂时无法读取或保存";

@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { clearStorageError } from "@workbench/services/storage/status";
 
 export type AuthUser = { id: string; email: string; role: "admin" | "user"; status: string; createdAt: number };
 export type AuthModalMode = "login" | "register" | "reset";
@@ -61,6 +62,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     setRechargeOpen: (open) => set({ rechargeOpen: open }),
     login: async (email, password) => {
         const data = await request<{ user: AuthUser; balance: number }>("/api/auth/login", { method: "POST", body: JSON.stringify({ email, password }) });
+        clearStorageError();
         set({ user: data.user, balance: data.balance ?? 0, plan: null, modal: null });
         const action = get().pending;
         set({ pending: null });
@@ -68,6 +70,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     },
     register: async (input) => {
         const data = await request<{ user: AuthUser; balance: number }>("/api/auth/register", { method: "POST", body: JSON.stringify(input) });
+        clearStorageError();
         set({ user: data.user, balance: data.balance ?? 0, plan: null, modal: null });
         const action = get().pending;
         set({ pending: null });

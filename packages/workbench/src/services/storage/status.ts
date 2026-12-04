@@ -7,6 +7,12 @@ export function reportStorageError(reason: unknown) {
     listeners.forEach((listener) => listener());
 }
 export function getStorageError() { return error; }
+/** 连接恢复后清掉旧的错误状态，避免提示常驻。 */
+export function clearStorageError() {
+    if (!error) return;
+    error = null;
+    listeners.forEach((listener) => listener());
+}
 export function subscribeStorageError(listener: () => void) {
     listeners.add(listener);
     return () => { listeners.delete(listener); };
