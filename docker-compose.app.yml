@@ -1,0 +1,39 @@
+# 本地 / 局域网部署：docker compose -f docker-compose.app.yml up -d --build
+# 数据目录挂载在 host 的 ./data（SQLite、用户文件、渠道密钥）
+services:
+  canvas:
+    build:
+      context: .
+      dockerfile: Dockerfile.app
+    image: infinite-canvas-app:latest
+    container_name: infinite-canvas
+    restart: unless-stopped
+    ports:
+      - "17371:17371"
+    volumes:
+      - ./data:/data
+    environment:
+      NODE_ENV: production
+      CANVAS_HOST: 0.0.0.0
+      # 部署在反向代理 / 内网穿透后面时设为 1，否则限流看到的是代理 IP
+      CANVAS_TRUST_PROXY: ${CANVAS_TRUST_PROXY:-0}
+      # 公网 HTTPS 域名（支付回调、返回地址用，避免被伪造 Host 带偏）
+      CANVAS_PUBLIC_URL: ${CANVAS_PUBLIC_URL:-}
+      # 首次启动创建管理员（不填则随机生成并打印在 docker logs 里）
+      CANVAS_ADMIN_EMAIL: ${CANVAS_ADMIN_EMAIL:-admin@qq.com}
+      CANVAS_ADMIN_PASSWORD: ${CANVAS_ADMIN_PASSWORD:-}
+      # 会话 Cookie：局域网 http 部署不要开；走 https 反代时改成 1
+      CANVAS_COOKIE_SECURE: ${CANVAS_COOKIE_SECURE:-0}
+      # QQ 邮箱 SMTP（发注册/找回验证码）
+      CANVAS_SMTP_HOST: ${CANVAS_SMTP_HOST:-}
+      CANVAS_SMTP_PORT: ${CANVAS_SMTP_PORT:-465}
+      CANVAS_SMTP_USER: ${CANVAS_SMTP_USER:-}
+      CANVAS_SMTP_PASS: ${CANVAS_SMTP_PASS:-}
+      CANVAS_SMTP_FROM: ${CANVAS_SMTP_FROM:-}
+      # 易支付（商户信息拿到后填入即可启用充值）
+      EPAY_GATEWAY: ${EPAY_GATEWAY:-}
+      EPAY_PID: ${EPAY_PID:-}
+      EPAY_KEY: ${EPAY_KEY:-}
+      EPAY_TYPE: ${EPAY_TYPE:-alipay}
+      EPAY_NOTIFY_URL: ${EPAY_NOTIFY_URL:-}
+      EPAY_RETURN_URL: ${EPAY_RETURN_URL:-}
