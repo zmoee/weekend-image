@@ -1,16 +1,20 @@
 import { useEffect, useRef, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, UserRound, X } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { PluginLayoutProps } from "@infinite-canvas/plugin-sdk";
 import { cn } from "@infinite-canvas/plugin-sdk/ui/utils";
+import { Button } from "@infinite-canvas/plugin-sdk/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@workbench/components/ui/sheet";
+import { useAuthStore } from "@workbench/stores/use-auth-store";
 
 export function MobileNavDrawer({ items }: { items: PluginLayoutProps["items"] }) {
     const [open, setOpen] = useState(false);
+    const user = useAuthStore((state) => state.user);
+    const openAuth = useAuthStore((state) => state.openAuth);
     const content = useRef<HTMLDivElement>(null);
     useEffect(() => {
         if (!open) return;
-        const desktop = window.matchMedia("(min-width: 48rem)");
+        const desktop = window.matchMedia("(min-width: 64rem)");
         const closeOnDesktop = () => { if (desktop.matches) setOpen(false); };
         closeOnDesktop();
         desktop.addEventListener("change", closeOnDesktop);
@@ -18,7 +22,7 @@ export function MobileNavDrawer({ items }: { items: PluginLayoutProps["items"] }
     }, [open]);
     return <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger asChild>
-            <button type="button" className="inline-flex size-8 shrink-0 items-center justify-center text-muted-foreground md:hidden" aria-label="打开导航菜单">
+            <button type="button" className="inline-flex size-8 shrink-0 items-center justify-center text-muted-foreground lg:hidden" aria-label="打开导航菜单">
                 <Menu className="size-5" />
             </button>
         </SheetTrigger>
@@ -40,6 +44,16 @@ export function MobileNavDrawer({ items }: { items: PluginLayoutProps["items"] }
                     </Link>
                 </SheetClose>)}
             </nav>
+            <div className="shrink-0 border-t p-4">
+                {user ? <SheetClose asChild>
+                    <Link to="/profile" className="flex min-w-0 items-center gap-3 rounded-lg px-3 py-3 text-inherit transition hover:bg-muted">
+                        <UserRound className="size-5 shrink-0" />
+                        <span className="min-w-0 flex-1 truncate text-sm">{user.email}</span>
+                    </Link>
+                </SheetClose> : <SheetClose asChild>
+                    <Button type="button" className="w-full" onClick={() => openAuth("login")}>登录 / 注册</Button>
+                </SheetClose>}
+            </div>
         </SheetContent>
     </Sheet>;
 }
