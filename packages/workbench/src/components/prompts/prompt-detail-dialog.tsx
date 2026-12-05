@@ -1,5 +1,5 @@
 import { Copy, FileText, FolderPlus, X } from "lucide-react";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Dialog } from "radix-ui";
 import { Button } from "@infinite-canvas/plugin-sdk/ui/button";
 import { cn } from "@infinite-canvas/plugin-sdk/ui/utils";
@@ -8,9 +8,14 @@ import { formatPromptDate, type Prompt } from "@workbench/services/api/prompts";
 
 /** 远程图片加载失败时退回占位图，避免出现碎图。 */
 function RemoteImage({ src, alt, className }: { src: string; alt: string; className?: string }) {
-    const [failed, setFailed] = useState(false);
-    if (failed) return <div className={cn("grid place-items-center bg-stone-100 text-stone-400 dark:bg-stone-900 dark:text-stone-600", className)}><FileText className="size-8" /></div>;
-    return <img src={src} alt={alt} className={className} loading="lazy" onError={() => setFailed(true)} />;
+    const [state, setState] = useState<"loading" | "loaded" | "failed">("loading");
+    useEffect(() => {
+        if (state !== "loading") return;
+        const timer = setTimeout(() => setState((current) => current === "loading" ? "failed" : current), 12000);
+        return () => clearTimeout(timer);
+    }, [src, state]);
+    if (state === "failed") return <div className={cn("grid place-items-center bg-stone-100 text-stone-400 dark:bg-stone-900 dark:text-stone-600", className)}><FileText className="size-8" /></div>;
+    return <img src={src} alt={alt} className={className} loading="lazy" onLoad={() => setState("loaded")} onError={() => setState("failed")} />;
 }
 
 type PromptDetailDialogProps = {

@@ -1,5 +1,5 @@
 import { Copy, FileText, FolderPlus } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { cn } from "@infinite-canvas/plugin-sdk/ui/utils";
 
@@ -15,6 +15,12 @@ type PromptCardProps = {
 
 export function PromptCard({ item, onOpen, onCopy, onSave, compact = false }: PromptCardProps) {
     const [imageState, setImageState] = useState<"loading" | "loaded" | "failed">("loading");
+    // 被墙/失效的图片可能一直挂起不触发 error，超时后退回占位图，避免卡片一直闪烁。
+    useEffect(() => {
+        if (!item.coverUrl || imageState !== "loading") return;
+        const timer = setTimeout(() => setImageState((state) => state === "loading" ? "failed" : state), 12000);
+        return () => clearTimeout(timer);
+    }, [item.coverUrl, imageState]);
     if (!compact) return (
         <article className="prompt-card group relative overflow-hidden rounded-lg">
             <button type="button" aria-label={item.title} className={cn("block w-full cursor-pointer text-left", item.coverUrl && imageState === "loading" && "aspect-[3/4] animate-pulse bg-stone-200 dark:bg-stone-800")} onClick={onOpen}>
