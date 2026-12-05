@@ -9,7 +9,9 @@ export type PromptSource = {
     builtIn: boolean;
 };
 
-const PROMPT_REGISTRY_SOURCE_BASE = "https://raw.githubusercontent.com/yukkcat/image-prompts/main/dist/sources";
+// 内置来源随应用一起发布：线上 raw.githubusercontent.com 在部分网络不可达，
+// 首次打开素材库会一直拉取失败。快照位于 packages/workbench/public/prompt-sources。
+const PROMPT_REGISTRY_SOURCE_BASE = "/prompt-sources";
 
 export function createPromptSource(source?: Partial<PromptSource>): PromptSource {
     return {

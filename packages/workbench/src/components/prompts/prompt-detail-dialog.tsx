@@ -2,8 +2,16 @@ import { Copy, FileText, FolderPlus, X } from "lucide-react";
 import { useCallback, useRef, useState } from "react";
 import { Dialog } from "radix-ui";
 import { Button } from "@infinite-canvas/plugin-sdk/ui/button";
+import { cn } from "@infinite-canvas/plugin-sdk/ui/utils";
 
 import { formatPromptDate, type Prompt } from "@workbench/services/api/prompts";
+
+/** 远程图片加载失败时退回占位图，避免出现碎图。 */
+function RemoteImage({ src, alt, className }: { src: string; alt: string; className?: string }) {
+    const [failed, setFailed] = useState(false);
+    if (failed) return <div className={cn("grid place-items-center bg-stone-100 text-stone-400 dark:bg-stone-900 dark:text-stone-600", className)}><FileText className="size-8" /></div>;
+    return <img src={src} alt={alt} className={className} loading="lazy" onError={() => setFailed(true)} />;
+}
 
 type PromptDetailDialogProps = {
     prompt: Prompt | null;
@@ -51,11 +59,11 @@ export function PromptDetailDialog({ prompt: selected, onClose, onCopy, onSaveAs
                     <div className="flex h-[calc(85vh_-_55px)] min-h-0 flex-col overflow-hidden">
                         <div className="shrink-0 space-y-3 pb-4">
                             {prompt.coverUrl
-                                ? <img src={prompt.coverUrl} alt={prompt.title} className="h-48 w-full rounded-lg object-cover sm:h-56" />
+                                ? <RemoteImage src={prompt.coverUrl} alt={prompt.title} className="h-48 w-full rounded-lg object-cover sm:h-56" />
                                 : <div className="grid h-48 w-full place-items-center rounded-lg bg-stone-100 text-stone-400 dark:bg-stone-900 dark:text-stone-600 sm:h-56"><FileText className="size-9" /></div>}
                             {prompt.referenceImageUrls.length > 1 && <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
                                 {prompt.referenceImageUrls.filter((url) => url !== prompt.coverUrl).slice(0, 6).map((url) => (
-                                    <img key={url} src={url} alt="" className="aspect-square w-full rounded-md object-cover" loading="lazy" />
+                                    <RemoteImage key={url} src={url} alt="" className="aspect-square w-full rounded-md object-cover" />
                                 ))}
                             </div>}
                         </div>

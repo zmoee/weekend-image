@@ -15,11 +15,11 @@ type PromptCardProps = {
 
 export function PromptCard({ item, onOpen, onCopy, onSave, compact = false }: PromptCardProps) {
     const [imageState, setImageState] = useState<"loading" | "loaded" | "failed">("loading");
-    if (!compact) return imageState === "failed" ? null : (
+    if (!compact) return (
         <article className="prompt-card group relative overflow-hidden rounded-lg">
             <button type="button" aria-label={item.title} className={cn("block w-full cursor-pointer text-left", item.coverUrl && imageState === "loading" && "aspect-[3/4] animate-pulse bg-stone-200 dark:bg-stone-800")} onClick={onOpen}>
-                {item.coverUrl ? <img src={item.coverUrl} alt={item.title} className={cn("block h-auto w-full transition-opacity duration-300", imageState === "loading" && "opacity-0")} loading="lazy" onLoad={() => setImageState("loaded")} onError={() => setImageState("failed")} />
-                    : <span className="grid aspect-[4/3] w-full place-items-center bg-stone-100 p-4 text-stone-400 dark:bg-stone-900 dark:text-stone-600"><FileText className="size-8" /></span>}
+                {item.coverUrl && imageState !== "failed" ? <img src={item.coverUrl} alt={item.title} className={cn("block h-auto w-full transition-opacity duration-300", imageState === "loading" && "opacity-0")} loading="lazy" onLoad={() => setImageState("loaded")} onError={() => setImageState("failed")} />
+                    : <span className="grid aspect-[3/4] w-full place-items-center bg-stone-100 p-4 text-stone-400 dark:bg-stone-900 dark:text-stone-600"><FileText className="size-8" /></span>}
             </button>
             <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-2 bg-gradient-to-t from-black/75 via-black/40 to-transparent p-3 pt-10 opacity-0 transition-opacity duration-200 group-focus-within:opacity-100 group-hover:opacity-100">
                 <h2 className="line-clamp-2 text-sm font-semibold text-white">{item.title}</h2>
@@ -33,7 +33,7 @@ export function PromptCard({ item, onOpen, onCopy, onSave, compact = false }: Pr
     return (
         <article className="prompt-card group cursor-pointer overflow-hidden transition-transform duration-200 hover:-translate-y-1">
             <button type="button" aria-label={item.title} className="prompt-card-cover block cursor-pointer text-left" onClick={onOpen}>
-                {item.coverUrl ? <img src={item.coverUrl} alt={item.title} className="aspect-square w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" loading="lazy" />
+                {item.coverUrl && imageState !== "failed" ? <img src={item.coverUrl} alt={item.title} className="aspect-square w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" loading="lazy" onLoad={() => setImageState("loaded")} onError={() => setImageState("failed")} />
                     : <span className="grid aspect-square w-full place-items-center bg-stone-100 text-stone-400 dark:bg-stone-900 dark:text-stone-600"><FileText className="size-8" /></span>}
             </button>
             <button type="button" className="block w-full cursor-pointer text-left" onClick={onOpen}>
