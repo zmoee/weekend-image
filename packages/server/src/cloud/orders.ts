@@ -48,12 +48,15 @@ function verify(params: Record<string, string>, key: string) {
 /** 生成/重建收银台地址（继续支付时复用同一订单号）。 */
 function buildPayUrl(store: CloudStore, order: Record<string, unknown>, method: string, origin: string) {
     const config = epay(store);
+    // 反向代理/内网穿透下 req.protocol 可能是 http，优先使用后台配置的对外回调地址。
+    const notifyUrl = config.notifyUrl || `${origin}/api/orders/callback`;
+    const returnUrl = config.returnUrl || `${origin}/`;
     const params: Record<string, string> = {
         pid: config.pid,
         type: method,
         out_trade_no: String(order.out_trade_no),
-        notify_url: `${origin}/api/orders/callback`,
-        return_url: `${origin}/`,
+        notify_url: notifyUrl,
+        return_url: returnUrl,
         name: `无限画布充值 ¥${(Number(order.amount_fen) / 100).toFixed(2)}`,
         money: (Number(order.amount_fen) / 100).toFixed(2),
         sign_type: "MD5",
