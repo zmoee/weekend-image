@@ -284,7 +284,8 @@ export const channelWrites = createSettingsWriter(async (value: ModelChannel[]) 
 
 export async function loadChannelConfig() {
     const saved = await channels.load();
-    const initial = saved === null ? await channels.save(defaultConfig.channels) : saved;
+    // 启动时只读取，不写回默认配置：云端模式下渠道是管理员维护的站级配置，未登录或普通用户写入会被拒绝。
+    const initial = saved ?? defaultConfig.channels;
     useConfigStore.setState((state) => ({ config: withChannels(state.config, initial.map(createModelChannel)) }));
     void importChannelFromUrl();
 }
